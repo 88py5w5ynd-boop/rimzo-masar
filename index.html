@@ -101,8 +101,8 @@ section{position:relative}
 .ba__before{filter:grayscale(.92) brightness(.62) contrast(.92) blur(.4px)}
 .ba__after{clip-path:inset(0 0 0 50%)}
 .ba__tag{position:absolute;top:16px;font-size:11px;letter-spacing:.22em;padding:6px 10px;background:rgba(11,12,13,.7);border:1px solid rgba(244,242,239,.18);backdrop-filter:blur(6px)}
-.ba__tag--l{inset-inline-start:16px}
-.ba__tag--r{inset-inline-end:16px}
+.ba__tag--l{left:16px}
+.ba__tag--r{right:16px}
 .ba__handle{position:absolute;inset-block:0;inset-inline-start:50%;width:1px;background:var(--accent);transform:translateX(50%)}
 .ba__handle::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--accent);background:rgba(11,12,13,.7);backdrop-filter:blur(4px);box-shadow:0 0 0 6px rgba(255,74,28,.1)}
 .ba__handle::before{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;color:var(--accent);font-size:15px}
@@ -463,7 +463,7 @@ form button:hover{background:#e23c11}
     var r=frame.getBoundingClientRect();
     var x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
     // RTL: reveal from the right side
-    return (1-(x/r.width))*100;
+    return (x/r.width)*100;
   }
   frame.addEventListener('pointerdown',function(ev){dragging=true;frame.setPointerCapture&&frame.setPointerCapture(ev.pointerId);setBA(posFromEvent(ev));});
   frame.addEventListener('pointermove',function(ev){if(dragging)setBA(posFromEvent(ev));});
