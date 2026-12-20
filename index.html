@@ -9,6 +9,100 @@
 <link rel="stylesheet" href="style.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0D0E'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23F3F2EE' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <script src="cloud.js?v=3"></script>
+<style id="s3d">
+/* s3d — مجسم WebGL واحد بيتنقل بين الأقسام. لو WebGL مش متاح الجسم بياخد .no-3d */
+.s3d-host{position:relative;inset:auto;width:100%;height:58vh;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.s3d-host canvas{display:block;width:100%;height:100%;opacity:1;transition:opacity .18s ease}
+.s3d-host::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 52% at 50% 46%, rgba(255,233,199,.13), rgba(255,233,199,0) 72%)}
+.s3d-host[data-light="1"]::before{background:radial-gradient(58% 52% at 50% 46%, rgba(0,0,0,.07), rgba(0,0,0,0) 72%)}
+@media (max-width:900px){
+  .s3d-host{height:48vh}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style id="skin">
+/* ==== skin: masar ==== */
+:root{
+  --skin-base:#FFF6EC; --skin-ink:#241A12; --skin-muted:#8A6F58;
+  --skin-line:#EFDCC6; --skin-acc:#D8461C; --skin-acc2:#7A230A;
+  --skin-r:20px; --skin-btn-r:999px; --skin-pad:64px;
+}
+html,body{background:#FFF6EC !important;color:#241A12 !important}
+body,button,input,textarea,select,p,li,td,th,a,span,div{
+  font-family:'Rakkas','Cairo',system-ui,sans-serif !important;
+}
+h1,h2,h3,h4,h5,h6,.display{font-family:'Rakkas','Cairo',system-ui,sans-serif !important;letter-spacing:0 !important}
+body{font-size:17px;line-height:1.85}
+section,footer{padding-top:56px !important;padding-bottom:56px !important}
+.wrap,.container,.inner{max-width:1120px}
+h1{font-size:clamp(2rem,7vw,3rem) !important;line-height:1.25 !important;text-align:center !important}
+h2{font-size:clamp(1.5rem,4.5vw,2.2rem) !important}
+.hero h1,.hero__copy h1{text-align:center !important}
+.eyebrow,.kicker,.tag{letter-spacing:.02em !important;color:#D8461C !important;background:#FFF6EC !important;border:1px solid #EFDCC6 !important;border-radius:999px !important;padding:4px 12px !important;display:inline-block}
+.btn,.button,button.btn,a.btn{border-radius:999px !important;font-weight:700 !important;padding:13px 26px !important;transition:transform .18s ease,box-shadow .18s ease !important}
+.btn:hover,.button:hover{transform:translateY(-2px) !important;box-shadow:0 10px 24px -10px #7A230A !important}
+.btn--main,.btn-primary{background:#D8461C !important;color:#fff !important;border-color:#D8461C !important}
+.btn--ghost,.btn-ghost{background:transparent !important;color:#241A12 !important;border:1.5px solid #241A1244 !important}
+.card,.room,.kiosk,.branch,.item,[class*="card"]{border-radius:20px !important;background:#fff !important;border:1px solid #EFDCC6 !important;box-shadow:0 14px 34px -22px #241A1255 !important}
+img{border-radius:inherit}
+a{color:#D8461C}
+::selection{background:#D8461C33}
+</style>
+<style id="final">
+html,body{overflow-x:hidden !important;max-width:100%}
+img,video{max-width:100%}
+</style>
+<style id="hv2">
+.hv2{position:relative;background:var(--skin-base,#fff);overflow:hidden;display:flex;flex-direction:column}
+.hv2__in{max-width:660px;margin:0 auto;padding:26px 20px 14px;text-align:center;position:relative;z-index:2}
+.hv2__kick{display:inline-block;font-size:13px;font-weight:700;color:var(--skin-acc,#B4531F);background:#fff;border:1px solid var(--skin-line,#E9DCCA);border-radius:999px;padding:5px 14px;margin:0 0 14px}
+.hv2__h1{font-size:clamp(1.9rem,7.6vw,3rem);line-height:1.22;margin:0 0 12px;color:var(--skin-ink,#241A12);letter-spacing:0}
+.hv2__p{color:var(--skin-muted,#7A6656);font-size:16px;line-height:1.9;margin:0 auto 18px;max-width:52ch}
+.hv2__cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hv2__cta a,.hv2__cta button{border-radius:var(--skin-btn-r,999px);padding:13px 24px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:15px;cursor:pointer;line-height:1.4}
+.hv2__cta a:nth-child(1){background:var(--skin-acc,#B4531F);color:#fff}
+.hv2__cta a:nth-child(2),.hv2__cta button{background:transparent;color:var(--skin-ink,#241A12);border-color:var(--skin-ink,#241A12)}
+.hv2__art{margin:0;padding:6px 16px 24px;position:relative;z-index:1}
+.hv2__art img{display:block;width:100%;height:auto;border-radius:var(--skin-r,20px);box-shadow:0 30px 60px -36px rgba(0,0,0,.5)}
+/* v1: art first, copy below */
+.hv2--v1 .hv2__art{order:-1;padding:0 14px 10px}
+.hv2--v1 .hv2__in{padding-top:12px}
+/* v2: split on desktop */
+@media(min-width:900px){
+ .hv2--v2{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:24px;padding:26px 32px}
+ .hv2--v2 .hv2__art{order:-1;padding:0}
+ .hv2--v2 .hv2__in{text-align:right;margin:0;max-width:none;padding:10px 8px}
+ .hv2--v2 .hv2__cta{justify-content:flex-start}
+}
+.hv2--v2 .hv2__art{order:-1}
+/* v3: full-bleed art, copy in overlapping card */
+.hv2--v3{padding-top:0}
+.hv2--v3 .hv2__art{padding:0}
+.hv2--v3 .hv2__art img{border-radius:0;height:54svh;object-fit:cover;box-shadow:none}
+.hv2--v3 .hv2__in{background:#fff;border-radius:24px;margin:-52px 14px 18px;padding:22px 18px;box-shadow:0 24px 60px -34px rgba(0,0,0,.4)}
+/* v4: art card with copy overlaid at the bottom */
+.hv2--v4{padding:14px 0 6px}
+.hv2--v4 .hv2__art{order:-1;padding:0 14px;position:relative}
+.hv2--v4 .hv2__art img{aspect-ratio:1/1;object-fit:cover}
+.hv2--v4 .hv2__in{margin:-96px 14px 12px;background:rgba(255,255,255,.94);border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px -30px rgba(0,0,0,.45)}
+.hv2--v4 .hv2__art{filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+</style>
+<style id="hv2fix">
+.hv2__h1,.hv2__h1 *{background:none !important;-webkit-text-fill-color:var(--skin-ink,#241A12) !important;color:var(--skin-ink,#241A12) !important;text-shadow:none !important;background-clip:border-box !important}
+.hv2__p,.hv2__p *{color:var(--skin-muted,#7A6656) !important;-webkit-text-fill-color:var(--skin-muted,#7A6656) !important;background:none !important}
+</style>
+<style id="tune">
+#hero,#hero3d,.fallback,canvas{display:none !important}
+body{background:#F4F5F7 !important}
+section{background:#F4F5F7 !important}
+.panel,.card,[class*="card"]{background:#fff !important;border:1px solid #E3E6EB !important;border-radius:14px !important;box-shadow:0 20px 44px -34px rgba(15,20,30,.45) !important}
+.panel *,.card *{color:#12161C !important;-webkit-text-fill-color:#12161C !important}
+.muted,.lede{color:#5B6675 !important}
+.foot,footer{background:#12161C !important}
+</style>
 </head>
 <body>
 
@@ -149,7 +243,7 @@
       <a class="mail" href="mailto:hello@rimzo.site" dir="ltr" data-t="t.contact.3">hello@rimzo.site</a>
       <div class="contact__row">
         <a class="btn" href="mailto:hello@rimzo.site?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" data-t="t.contact.4">ابعت إيميل للورشة</a>
-        <a class="btn btn--ghost" href="tel:+201000000000"><span class="n" data-t="t.contact.5">0100 0000 0000</span></a>
+        <a class="btn btn--ghost" href="#contact"><span class="n" data-t="t.contact.5">0100 0000 0000</span></a>
       </div>
       <dl class="info-list">
         <div><dt data-t="t.contact.6">الورشة</dt><dd data-t="t.contact.7">الإسكندرية، مصر</dd></div>
@@ -166,11 +260,52 @@
   <div class="wrap foot__in">
     <span class="brand brand__sm" data-t="t.footer-foot.1">مسار</span>
     <span data-t="t.footer-foot.2">الإسكندرية، مصر</span>
-    <a href="tel:+201000000000"><span class="n" data-t="t.footer-foot.3">0100 0000 0000</span></a>
+    <a href="#contact"><span class="n" data-t="t.footer-foot.3">0100 0000 0000</span></a>
   </div>
 </footer>
 
 <script src="data.js?v=3"></script>
 <script src="site.js?v=3"></script>
+<script src="v3d-cfg.js?v=2"></script>
+<script src="v3d.js?v=2"></script>
+<script id="hv2js">
+(function(){
+  var SEL=['.hero','.heroWrap','.hero-track','#hall','.stage-wrap','section[class*="hero"]'];
+  var hero=null;
+  for(var i=0;i<SEL.length;i++){var e=document.querySelector(SEL[i]);if(e&&e.offsetHeight>120){hero=e;break;}}
+  if(!hero) return;
+  if(document.querySelector('.hv2')) return;
+  var V=2;
+  var h1=hero.querySelector('h1');
+  var kickEl=hero.querySelector('.kicker,.eyebrow,.hero__kicker,.hero-eyebrow,.hero__eyebrow');
+  var sub=hero.querySelector('.lede,.lead,.hero__sub,.heroSub,.hero-lede,.hero__lead,.hero__subtitle');
+  if(!sub){var ps=hero.querySelectorAll('p');for(var j=0;j<ps.length;j++){if((ps[j].textContent||'').trim().length>40){sub=ps[j];break;}}}
+  var links=[].slice.call(hero.querySelectorAll('a.btn,button.btn,a[class*="btn"],button[class*="btn"]')).slice(0,2);
+  var sec=document.createElement('section');
+  sec.className='hv2 hv2--v'+V;
+  var inn=document.createElement('div');inn.className='hv2__in';
+  if(kickEl&&(kickEl.textContent||'').trim()){var k=document.createElement('p');k.className='hv2__kick';k.textContent=kickEl.textContent.trim();inn.appendChild(k);}
+  var H=document.createElement('h1');H.className='hv2__h1';H.innerHTML=h1?h1.innerHTML:'';
+  inn.appendChild(H);
+  if(sub){var P=document.createElement('p');P.className='hv2__p';P.innerHTML=sub.innerHTML;inn.appendChild(P);}
+  if(links.length){var C=document.createElement('div');C.className='hv2__cta';
+    links.forEach(function(a){var t=a.textContent.trim();if(!t)return;var el;
+      if(a.tagName==='A'){el=document.createElement('a');el.href=a.getAttribute('href')||'#';}
+      else{el=document.createElement('button');el.type='button';el.setAttribute('data-hv2',a.id||'');}
+      el.textContent=t;C.appendChild(el);});
+    if(C.children.length)inn.appendChild(C);}
+  var fig=document.createElement('figure');fig.className='hv2__art';
+  var im=document.createElement('img');im.src='hero-3d.webp';im.alt=h1?h1.textContent.trim():'';im.width=1024;im.height=1024;
+  fig.appendChild(im);
+  if(V===1){sec.appendChild(fig);sec.appendChild(inn);}else{sec.appendChild(inn);sec.appendChild(fig);}
+  hero.parentNode.insertBefore(sec,hero);
+  hero.style.setProperty('display','none','important');
+  // rewire buttons that duplicate real ones
+  var btns=sec.querySelectorAll('button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var orig=links[btns.length>1?([].indexOf.call(btns,b)):0]; if(orig) orig.click();});});
+  document.documentElement.classList.add('hv2-on');
+})();
+</script>
 </body>
 </html>
